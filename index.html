@@ -10,7 +10,7 @@ Entwickelt von Daniela Vogel
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <title>ZetaLearn – Lernapp V2</title>
-   <link rel="stylesheet" href="./css/styles.css" />
+   <link rel="stylesheet"href="css/styles.css"> 
   </head>
   <body>
     <header>
@@ -9876,44 +9876,40 @@ Entwickelt von Daniela Vogel
           });
         }
       };
-  window.addEventListener('beforeunload', saveAppState);
 
-  // ===== Mobile Accordion: Statistik & Lernfortschritt =====
-  function setupMobileAccordions() {
-    const cards = document.querySelectorAll('.compact-top .compact-card');
-
-    cards.forEach((card) => {
-      const title = card.querySelector('h2');
-      if (!title || title.dataset.accordionReady) return;
-
-      title.dataset.accordionReady = 'true';
-      title.classList.add('accordionTitle');
-      title.innerHTML =
-        title.innerHTML + ' <span class="accordionArrow">▼</span>';
-
-      if (window.innerWidth <= 700) {
-        card.classList.add('collapsedMobile');
-      }
-
-      title.onclick = () => {
-        card.classList.toggle('collapsedMobile');
-        const arrow = title.querySelector('.accordionArrow');
-        if (arrow) {
-          arrow.textContent = card.classList.contains('collapsedMobile')
-            ? '▼'
-            : '▲';
-        }
-      };
-    });
-  }
-
-  setupMobileAccordions();
-  window.addEventListener('resize', setupMobileAccordions);
-</script>
       renderMods();
       renderPanel();
       updateStats();
-      
-    </script>
+    // ===== Mobile Accordion: Statistik & Lernfortschritt =====
+    function setupMobileAccordions() {
+      const cards = document.querySelectorAll('.compact-top .compact-card');
+    
+      cards.forEach((card) => {
+        const title = card.querySelector('h2');
+        if (!title || title.dataset.accordionReady) return;
+    
+        title.dataset.accordionReady = 'true';
+        title.classList.add('accordionTitle');
+        title.innerHTML = title.innerHTML + ' <span class="accordionArrow">▼</span>';
+    
+        if (window.innerWidth <= 700) {
+          card.classList.add('collapsedMobile');
+        }
+    
+        title.onclick = () => {
+          card.classList.toggle('collapsedMobile');
+          const arrow = title.querySelector('.accordionArrow');
+          if (arrow) {
+            arrow.textContent = card.classList.contains('collapsedMobile')
+              ? '▼'
+              : '▲';
+          }
+        };
+      });
+    }
+    
+    setupMobileAccordions();
+    window.addEventListener('resize', setupMobileAccordions);
+  </script>
   </body>
 </html>
